@@ -16,4 +16,5 @@ public:
 
 private:
     GameState state;
+    void revealArea(int x, int y);
 };

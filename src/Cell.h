@@ -1,7 +1,12 @@
+enum class CellContent
+{
+    Mine,
+    Empty
+};
+
 struct Cell
 {
     bool revealed = false;
-    // CellContent content;
-    // CellState state;
-    // int adjacentMines; // 1， 2，3
+    CellContent content = CellContent::Empty;
+    int adjacentMines = 0;
 };
