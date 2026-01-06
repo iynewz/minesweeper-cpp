@@ -36,34 +36,55 @@ void Game::init()
     state.board.calculateAdjacents();
 }
 
-void Game::update()
-{
-    printBoard(state.board);
+// void Game::update()
+// {
+//     printBoard(state.board);
 
-    int x, y;
-    std::cout << "Enter x, y: ";
-    std::cin >> x >> y;
-    if (x < 0 || x >= Board::W || y < 0 || y >= Board::H)
-        return;
+//     int x, y;
+//     std::cout << "Enter x, y: ";
+//     std::cin >> x >> y;
+//     if (x < 0 || x >= Board::W || y < 0 || y >= Board::H)
+//         return;
 
-    Cell &cell = state.board.at(x, y);
-    if (cell.revealed)
-    {
-        return;
-    }
+//     Cell &cell = state.board.at(x, y);
+//     if (cell.revealed)
+//     {
+//         return;
+//     }
 
-    if (cell.content == CellContent::Mine)
-    {
-        state.gameOver = true;
-        return;
-    }
-    revealArea(x, y);
-}
+//     if (cell.content == CellContent::Mine)
+//     {
+//         state.gameOver = true;
+//         return;
+//     }
+//     revealArea(x, y);
+// }
 
 bool Game::isOver() const
 {
     return state.gameOver;
 }
+
+void Game::reveal(int x, int y)
+{
+    if (x < 0 || x >= Board::W || y < 0 || y >= Board::H)
+        return;
+
+    Cell &cell = state.board.at(x, y);
+
+    if (cell.revealed)
+        return;
+
+    if (cell.content == CellContent::Mine)
+    {
+        cell.revealed = true;
+        state.gameOver = true;
+        return;
+    }
+
+    revealArea(x, y);
+}
+
 void Game::revealArea(int x, int y)
 {
     // flood fill
@@ -88,4 +109,9 @@ void Game::revealArea(int x, int y)
             revealArea(x + dx, y + dy);
         }
     }
+}
+
+const Board &Game::getBoard() const
+{
+    return state.board;
 }

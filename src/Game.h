@@ -13,6 +13,9 @@ public:
     void init();
     void update();
     bool isOver() const;
+    const Board &getBoard() const;
+    
+    void reveal(int x, int y);
 
 private:
     GameState state;
