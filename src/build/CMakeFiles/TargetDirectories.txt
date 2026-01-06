@@ -1,0 +1,3 @@
+/Users/wenyi/Documents/Projects/minesweeper-C++/src/build/CMakeFiles/minesweeper.dir
+/Users/wenyi/Documents/Projects/minesweeper-C++/src/build/CMakeFiles/edit_cache.dir
+/Users/wenyi/Documents/Projects/minesweeper-C++/src/build/CMakeFiles/rebuild_cache.dir

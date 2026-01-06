@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/minesweeper.dir/main.cpp.o CMakeFiles/minesweeper.dir/Game.cpp.o CMakeFiles/minesweeper.dir/Board.cpp.o -o minesweeper  -Wl,-rpath,/opt/homebrew/lib /opt/homebrew/lib/libftxui-component.6.1.9.dylib /opt/homebrew/lib/libftxui-dom.6.1.9.dylib /opt/homebrew/lib/libftxui-screen.6.1.9.dylib
