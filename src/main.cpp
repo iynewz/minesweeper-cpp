@@ -5,6 +5,34 @@
 #include <iostream>
 using namespace ftxui;
 
+Element drawCell(const Cell &c, bool isCursor)
+{
+    std::string s = "  ";
+
+    if (!c.revealed)
+    {
+        s = " #";
+    }
+    else if (c.content == CellContent::Mine)
+    {
+        s = " *";
+    }
+    else if (c.adjacentMines > 0)
+    {
+        s = " " + std::to_string(c.adjacentMines);
+    }
+    else
+    {
+        s = " .";
+    }
+
+    auto e = text(s);
+    if (isCursor)
+        e = e | inverted;
+
+    return e;
+}
+
 Element drawBoard(const Board &board, int cursorX, int cursorY)
 {
 
@@ -15,12 +43,7 @@ Element drawBoard(const Board &board, int cursorX, int cursorY)
         for (int x = 0; x < Board::W; x++)
         {
             const Cell &c = board.at(x, y);
-            char ch = c.revealed ? '.' : '#';
-            auto cell = text(std::string(1, ch));
-            bool isCursor = (x == cursorX && y == cursorY);
-            if (isCursor)
-                cell = cell | inverted;
-            row.push_back(cell);
+            row.push_back(drawCell(c, x == cursorX && y == cursorY));
         }
         rows.push_back(hbox(row));
     }
@@ -64,15 +87,8 @@ int main()
                                         screen.Exit();
                                     }
 
-                                    return true; // 告诉 ftxui：事件已处理
-                                });
+                                    return true; });
     screen.Loop(component);
-    // bool running = true;
-    // while (!game.isOver())
-    // {
-    //     game.update();
-    // }
-    // std::cout << "Game Over.\n";
 
     return 0;
 }

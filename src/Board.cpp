@@ -50,6 +50,7 @@ void Board::calculateAdjacents() // 每个空格周围雷的数量
                 }
             }
             cells[y][x].adjacentMines = count;
+            // printf to test. ,how?
         }
     }
 }
